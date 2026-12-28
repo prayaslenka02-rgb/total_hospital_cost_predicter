@@ -1,0 +1,393 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hospital Cost Prediction</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 35px 15px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            font-family: Arial, sans-serif;
+            background: #101827;
+            color: white;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 35px;
+            background: #1c293b;
+            border-radius: 15px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #aab8ca;
+            margin-bottom: 35px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        label {
+            margin-bottom: 9px;
+            color: #dce5f2;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #42516a;
+            border-radius: 7px;
+            background: #111c2c;
+            color: white;
+            outline: none;
+            font-size: 14px;
+        }
+
+        select {
+            cursor: pointer;
+        }
+
+        input:focus, select:focus {
+            border-color: #38a5ff;
+        }
+
+        select option {
+            background: #111c2c;
+            color: white;
+        }
+
+        .section-title {
+            margin: 30px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #42516a;
+            color: #50b6ff;
+            font-size: 17px;
+        }
+
+        .hint {
+            color: #9aabc0;
+            font-size: 12px;
+            margin-top: 7px;
+            line-height: 1.5;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 30px;
+            border: none;
+            border-radius: 8px;
+            background: #1685e8;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #086ac2;
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 22px;
+            text-align: center;
+            background: #123c35;
+            border: 1px solid #24876e;
+            border-radius: 10px;
+        }
+
+        .result h2 {
+            color: #55e6ad;
+        }
+
+        .result h1 {
+            font-size: 32px;
+            color: #55e6ad;
+        }
+
+        .error {
+            margin-top: 20px;
+            padding: 15px;
+            color: #ff7777;
+            text-align: center;
+            background: #442323;
+            border-radius: 8px;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 15px 10px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Hospital Cost Prediction</h1>
+
+    <p class="subtitle">
+        Enter patient information to predict hospital cost.
+    </p>
+
+    <form method="POST">
+
+        <!-- PATIENT INFORMATION -->
+
+        <h3 class="section-title">Patient Information</h3>
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label>Age</label>
+                <input type="number" name="Age"
+                       min="0" step="1"
+                       placeholder="Enter age" required>
+            </div>
+
+            <div class="field">
+                <label>Year of Admission</label>
+                <input type="number" name="Year_of_Admission"
+                       min="1900" step="1"
+                       placeholder="Enter admission year" required>
+            </div>
+
+            <div class="field">
+                <label>Length of Stay (Days)</label>
+                <input type="number" name="Length_of_Stay"
+                       min="0" step="any"
+                       placeholder="Enter hospital days" required>
+            </div>
+
+            <div class="field">
+                <label>Satisfaction (1–10)</label>
+
+                <select name="Satisfaction" required>
+                    <option value="" disabled selected>
+                        Select Satisfaction Level
+                    </option>
+                    <option value="1">1 - Very Dissatisfied</option>
+                    <option value="2">2 - Dissatisfied</option>
+                    <option value="3">3 - Poor</option>
+                    <option value="4">4 - Below Average</option>
+                    <option value="5">5 - Average</option>
+                    <option value="6">6 - Fairly Satisfied</option>
+                    <option value="7">7 - Satisfied</option>
+                    <option value="8">8 - Very Satisfied</option>
+                    <option value="9">9 - Excellent</option>
+                    <option value="10">10 - Extremely Satisfied</option>
+                </select>
+
+                <span class="hint">
+                    1 = Very Dissatisfied | 10 = Extremely Satisfied
+                </span>
+            </div>
+
+            <div class="field">
+                <label>Gender</label>
+
+                <select name="Gender" required>
+                    <option value="" disabled selected>Select Gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Patient State</label>
+
+                <select name="Patient_State" required>
+                    <option value="" disabled selected>Select State</option>
+                    <option>Andhra Pradesh</option>
+                    <option>Arunachal Pradesh</option>
+                    <option>Assam</option>
+                    <option>Bihar</option>
+                    <option>Chandigarh</option>
+                    <option>Delhi</option>
+                    <option>Goa</option>
+                    <option>Gujarat</option>
+                    <option>Haryana</option>
+                    <option>Himachal Pradesh</option>
+                    <option>Jammu & Kashmir</option>
+                    <option>Jharkhand</option>
+                    <option>Karnataka</option>
+                    <option>Kerala</option>
+                    <option>Madhya Pradesh</option>
+                    <option>Maharastra</option>
+                    <option>Manipur</option>
+                    <option>Meghalaya</option>
+                    <option>Mizoram</option>
+                    <option>Nagaland</option>
+                    <option>Odisha</option>
+                    <option>Puducherry</option>
+                    <option>Punjab</option>
+                    <option>Rajasthan</option>
+                    <option>Sikkim</option>
+                    <option>Tamil Nadu</option>
+                    <option>Tripura</option>
+                    <option>Uttar Pradesh</option>
+                    <option>West Bengal</option>
+                </select>
+            </div>
+
+        </div>
+
+        <!-- MEDICAL INFORMATION -->
+
+        <h3 class="section-title">Medical Information</h3>
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label>Condition</label>
+
+                <select name="Condition" required>
+                    <option value="" disabled selected>Select Condition</option>
+                    <option>Allergic Reaction</option>
+                    <option>Appendicitis</option>
+                    <option>Cancer</option>
+                    <option>Childbirth</option>
+                    <option>Diabetes</option>
+                    <option>Fractured Arm</option>
+                    <option>Fractured Leg</option>
+                    <option>Heart Attack</option>
+                    <option>Heart Disease</option>
+                    <option>Hypertension</option>
+                    <option>Kidney Stones</option>
+                    <option>Osteoarthritis</option>
+                    <option>Prostate Cancer</option>
+                    <option>Respiratory Infection</option>
+                    <option>Stroke</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Medication / Treatment</label>
+
+                <select name="Medication" required>
+                    <option value="" disabled selected>Select Treatment</option>
+                    <option>Angioplasty</option>
+                    <option>Antibiotics and Rest</option>
+                    <option>Appendectomy</option>
+                    <option>CT Scan and Medication</option>
+                    <option>Cardiac Catheterization</option>
+                    <option>Cast and Physical Therapy</option>
+                    <option>Delivery and Postnatal Care</option>
+                    <option>Epinephrine Injection</option>
+                    <option>Insulin Therapy</option>
+                    <option>Lithotripsy</option>
+                    <option>Medication and Counseling</option>
+                    <option>Physical Therapy and Pain Management</option>
+                    <option>Radiation Therapy</option>
+                    <option>Surgery and Chemotherapy</option>
+                    <option>X-Ray and Splint</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Readmission</label>
+
+                <select name="Readmission" required>
+                    <option value="" disabled selected>Select Readmission</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Outcome</label>
+
+                <select name="Outcome" required>
+                    <option value="" disabled selected>Select Outcome</option>
+                    <option value="Recovered">Recovered</option>
+                    <option value="Stable">Stable</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>Insurance Claimed</label>
+
+                <select name="Insurance_Claimed" required>
+                    <option value="" disabled selected>
+                        Select Insurance Status
+                    </option>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button type="submit">
+            Predict Hospital Cost
+        </button>
+
+    </form>
+
+    <!-- PREDICTION RESULT -->
+
+    {% if prediction is not none %}
+        <div class="result">
+            <h2>Prediction Result</h2>
+            <h1>{{ prediction }}</h1>
+            <p>Predicted Hospital Cost</p>
+        </div>
+    {% endif %}
+
+    {% if error %}
+        <div class="error">
+            {{ error }}
+        </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
+```
+

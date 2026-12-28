@@ -1,0 +1,22 @@
+
+# Python virtual environment
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Model files
+# Keep the trained model in your local project
+# Uncomment the next line if you don't want to upload it
+# *.pkl
+
+# Environment variables
+.env
+
+# IDE
+.vscode/
+
+# Logs
+*.log
